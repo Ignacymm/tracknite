@@ -1,117 +1,287 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EEF2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#05080D" media="(prefers-color-scheme: dark)">
 <title>Tracknite — Support</title>
+<meta name="description" content="Support and FAQ for Tracknite — your Fortnite stats, item shop, season map and tournaments in one app.">
 <style>
+  /* Kolory = FNPalette z aplikacji (Shared/DesignSystem/Theme.swift), jasny i ciemny motyw. */
   :root{
-    --bg:#0A0A0F; --canvas:#050507; --card:#14151D; --stroke:#23242F;
-    --cyan:#00E5FF; --pink:#FF39B8; --gold:#FFC733; --purple:#A657F0;
-    --text:#FFFFFF; --muted:rgba(255,255,255,.55); --faint:rgba(255,255,255,.38);
+    --bg:#EEF2F7; --card:rgba(255,255,255,.62); --card-solid:#FFFFFF; --card-stroke:rgba(255,255,255,.90);
+    --hairline:rgba(11,16,23,.08); --shadow:0 1px 2px rgba(11,16,23,.04),0 8px 24px rgba(11,16,23,.06);
+    --accent:#007291; --on-accent:#FFFFFF; --pill:rgba(0,0,0,.05);
+    --text:#0B1017; --text-2:#4B5665; --text-3:#5A6472;
+    --glow-blue:rgba(58,134,255,.34); --glow-cyan:rgba(0,200,230,.28); --glow-violet:rgba(120,90,255,.20);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#05080D; --card:rgba(255,255,255,.09); --card-solid:#15171C; --card-stroke:rgba(255,255,255,.16);
+      --hairline:rgba(255,255,255,.10); --shadow:none;
+      --accent:#62D6F0; --on-accent:#04222B; --pill:rgba(255,255,255,.08);
+      --text:#F4F7FB; --text-2:#B4BECC; --text-3:#9AA4B2;
+      --glow-blue:rgba(58,134,255,.50); --glow-cyan:rgba(0,200,230,.30); --glow-violet:rgba(120,90,255,.26);
+    }
   }
   *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
   html,body{margin:0;padding:0}
   body{
     background:var(--bg); color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded","SF Pro Text","Segoe UI",Roboto,sans-serif;
-    -webkit-font-smoothing:antialiased; line-height:1.55;
-    background-image:
-      radial-gradient(900px 500px at 15% -10%, rgba(0,229,255,.10), transparent 60%),
-      radial-gradient(800px 500px at 100% 0%, rgba(166,87,240,.10), transparent 55%);
-    min-height:100vh;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:17px; line-height:1.5; -webkit-font-smoothing:antialiased; min-height:100vh;
   }
-  .wrap{max-width:720px;margin:0 auto;padding:56px 20px 72px}
-  .logo{display:inline-flex;align-items:center;gap:12px;margin-bottom:8px}
-  .crown{font-size:30px}
-  h1{font-size:34px;font-weight:800;letter-spacing:-.5px;margin:14px 0 6px}
-  .tagline{color:var(--muted);font-size:16px;margin:0 0 34px}
-  .accent{color:var(--cyan)}
+  /* Tło jak FNBackdrop: trzy miękkie plamy koloru, nieruchome pod treścią. */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(95vmax 95vmax at 12% 0%, var(--glow-blue), transparent 60%),
+      radial-gradient(85vmax 85vmax at 100% 26%, var(--glow-cyan), transparent 60%),
+      radial-gradient(95vmax 95vmax at 30% 100%, var(--glow-violet), transparent 60%),
+      var(--bg);
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:max(40px,env(safe-area-inset-top)) 16px 56px}
+  @media (min-width:600px){ .wrap{padding:64px 24px 72px} }
+
+  .brand{display:flex;align-items:center;gap:12px}
+  .tile{
+    width:56px;height:56px;border-radius:15px;flex:none;position:relative;
+    background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 30%,transparent),color-mix(in srgb,var(--accent) 6%,transparent)),var(--card-solid);
+    border:1px solid var(--card-stroke); box-shadow:var(--shadow);
+    display:grid;place-items:center;
+  }
+  .tile svg{width:40px;height:40px;fill:var(--accent)}
+  .wordmark{font-size:22px;font-weight:700;letter-spacing:-.2px}
+  h1{font-size:34px;line-height:1.15;font-weight:700;letter-spacing:-.6px;margin:28px 0 8px}
+  .tagline{color:var(--text-2);font-size:17px;margin:0 0 20px}
+  .store{display:inline-block;line-height:0;border-radius:9px}
+  .store img{height:48px;width:auto;display:block}
+  .store:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
   .card{
-    background:var(--card);border:1px solid var(--stroke);border-radius:18px;
-    padding:22px 22px;margin:16px 0;
+    background:var(--card); border:1px solid var(--card-stroke); border-radius:20px;
+    box-shadow:var(--shadow); padding:18px 20px; margin:16px 0;
+    -webkit-backdrop-filter:blur(24px) saturate(1.4); backdrop-filter:blur(24px) saturate(1.4);
   }
-  h2{font-size:14px;text-transform:uppercase;letter-spacing:1.2px;color:var(--cyan);margin:0 0 14px;font-weight:700}
-  .contact a{color:var(--text);text-decoration:none;font-weight:600;font-size:17px}
-  .contact a:hover{color:var(--cyan)}
-  .contact .label{display:block;color:var(--faint);font-size:12px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:2px;font-weight:600}
-  .row{margin-bottom:16px}
-  .row:last-child{margin-bottom:0}
-  .faq q{display:block;font-weight:700;font-size:16px;margin-bottom:5px;color:var(--text)}
-  .faq p{margin:0 0 18px;color:var(--muted);font-size:15px}
-  .faq div:last-child p{margin-bottom:0}
-  .links a{color:var(--cyan);text-decoration:none;font-weight:600}
+  h2{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;letter-spacing:-.2px;margin:0 0 12px}
+  h2 svg{width:20px;height:20px;flex:none;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .section{margin-top:32px}
+
+  .contact{display:grid;gap:10px}
+  .contact a{
+    display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--pill);
+    color:var(--text);text-decoration:none;
+  }
+  .contact a:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+  .contact svg{width:22px;height:22px;flex:none;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .contact .label{display:block;font-size:13px;color:var(--text-3)}
+  .contact .value{display:block;font-weight:600;overflow-wrap:anywhere}
+  @media (max-width:420px){
+    .card.contact{padding:10px}
+    .contact a{padding:12px}
+    .contact .value{font-size:16px}
+  }
+
+  /* FAQ — sekcje rozwijane na miejscu, jak Ustawienia w aplikacji. */
+  details{border-top:1px solid var(--hairline)}
+  details:first-of-type{border-top:0}
+  summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:14px 0;font-weight:600;font-size:17px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"";flex:none;width:9px;height:9px;margin-right:4px;border-right:2px solid var(--text-3);border-bottom:2px solid var(--text-3);
+    transform:rotate(45deg) translateY(-3px);transition:transform .2s ease;
+  }
+  details[open] summary::after{transform:rotate(225deg) translate(-2px,-1px)}
+  summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+  .answer{padding:0 0 16px;color:var(--text-2);font-size:16px}
+  .answer p{margin:0 0 10px}
+  .answer p:last-child{margin-bottom:0}
+  .answer ul{margin:0 0 10px;padding-left:20px}
+  .answer li{margin-bottom:6px}
+  .answer b{color:var(--text);font-weight:600}
+  @media (prefers-reduced-motion: reduce){ summary::after{transition:none} }
+
+  a{color:var(--accent)}
+  .links a{font-weight:600;text-decoration:none}
   .links a:hover{text-decoration:underline}
-  footer{margin-top:34px;color:var(--faint);font-size:13px;line-height:1.7}
-  q{quotes:none}
+  footer{margin-top:32px;color:var(--text-3);font-size:13px;line-height:1.6}
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="logo"><span class="crown">👑</span><span style="font-weight:800;font-size:20px;letter-spacing:.5px">TRACKNITE</span></div>
-    <h1>Support &amp; <span class="accent">Help</span></h1>
-    <p class="tagline">Your daily Fortnite companion — stats, shop, map and tournaments.</p>
+<div class="wrap">
 
+  <header>
+    <div class="brand">
+      <div class="tile" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path d="M57 10 L27 55 H46 L41 90 L73 43 H53 Z"/></svg>
+      </div>
+      <span class="wordmark">Tracknite</span>
+    </div>
+    <h1>Support &amp; Help</h1>
+    <p class="tagline">Your Fortnite companion — stats, item shop, season map and tournaments in one clean app.</p>
+    <a class="store" href="https://apps.apple.com/app/tracknite/id6795256574">
+      <picture>
+        <source srcset="appstore-badge-white.svg" media="(prefers-color-scheme: dark)">
+        <img src="appstore-badge-black.svg" alt="Download Tracknite on the App Store" width="144" height="48">
+      </picture>
+    </a>
+  </header>
+
+  <section class="section" aria-labelledby="contact-title">
+    <h2 id="contact-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/></svg>Contact us</h2>
     <div class="card contact">
-      <h2>Contact us</h2>
-      <div class="row">
-        <span class="label">Email</span>
-        <a href="mailto:ignacy.myczkowski@icloud.com">ignacy.myczkowski@icloud.com</a>
-      </div>
-      <div class="row">
-        <span class="label">Phone</span>
-        <a href="tel:+48571474802">+48 571 474 802</a>
-      </div>
+      <a href="mailto:ignacy.myczkowski@icloud.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+        <span><span class="label">Email</span><span class="value">ignacy.myczkowski@icloud.com</span></span>
+      </a>
+      <a href="tel:+48571474802">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        <span><span class="label">Phone</span><span class="value">+48 571 474 802</span></span>
+      </a>
     </div>
+  </section>
 
-    <div class="card faq">
-      <h2>Frequently asked</h2>
-      <div>
-        <q>Do I need an Epic Games account to use Tracknite?</q>
-        <p>No. Just search for a public player nickname and you're in. Connecting your Epic account is optional — it only adds your own tournament results ("My Events"), your locker ("My Locker") and an always up-to-date season level, and can be disconnected anytime in Settings.</p>
-      </div>
-      <div>
-        <q>Why can't I see some player's stats?</q>
-        <p>Stats are shown only for <strong>public</strong> profiles. If a profile is set to private in Fortnite, its stats stay private — that's normal, not an error.</p>
-      </div>
-      <div>
-        <q>Where is my session history stored?</q>
-        <p>On your device — and, if you leave iCloud sync on, in your own private iCloud, so it survives a reinstall and follows you to your other devices. It never reaches our servers. You can turn sync off in <strong>Settings → Data</strong>.</p>
-      </div>
-      <div>
-        <q>Does Tracknite update my stats when the app is closed?</q>
-        <p>Yes — iOS wakes the app briefly in the background to save a stats snapshot, so your history and rank chart keep filling in even when you play with the app closed. You can switch this off in the iOS Settings app under Tracknite → Background App Refresh.</p>
-      </div>
-      <div>
-        <q>Will Tracknite tell me when a tournament starts?</q>
-        <p>Yes. Open a tournament in the Events tab and tap the bell — you get a notification the evening before and again shortly before the window opens. You can also switch on <strong>"All tournaments in my region"</strong> in Settings to cover every cup from the next seven days. Reminders are scheduled on your device; nothing goes through our servers, and you can turn them off in <strong>Settings → Notifications</strong>.</p>
-      </div>
-      <div>
-        <q>Why does a tournament show "Played" instead of my placement?</q>
-        <p>For duo, trio and squad events, Epic only shares a result when the whole team is known — and it forgets the team once registration closes. Tracknite tries teams from your other tournaments automatically. If one is still missing, open that event in <strong>My Events</strong> and search your teammate's nickname in the leaderboard: Tracknite remembers the team and fills in your placement. Ranked Cups keep your real score in a separate division leaderboard, so if that table can't be loaded yet, the event shows "Played" and the result fills in on the next refresh. Once found, a result stays in your history for good.</p>
-      </div>
-      <div>
-        <q>How is my locker value calculated?</q>
-        <p>Amounts are estimates: Item Shop items use the typical price for their type and rarity, and V-Bucks are converted at the price of the smallest V-Bucks pack on the day you got the item (for items obtained before March 2024, on the day it first appeared in the shop). A Battle Pass price is split across the items from it, and passes in months with Fortnite Crew count as included in the subscription.</p>
-        <p>Items with no source info that were never in the shop are counted as coming from the Battle Pass of the season they were added in — or as a shop purchase if you got them after that season ended. Back bling, loading screen, spray and emoticon bought with an outfit are included in its price.</p>
-        <p>Passes you didn't buy count as free (FREE) — Epic tells us whether you bought them. OG Pass and LEGO Pass rewards are matched exactly for the current season; older ones by the date you got them. Items the shop has no standard price for are shown as "Price unknown" and are not counted in the total.</p>
-      </div>
-      <div>
-        <q>What does Tracknite Premium include?</q>
-        <p>Everything in the app: full stats with trends and session history, player comparison, the activity heatmap and season breakdowns, the live item shop and cosmetics catalog, the season map with the drop planner, your Sprites collection, My Locker with its estimated value, the tournaments calendar and esports profile, and the home-screen widget. It's an auto-renewing subscription with a 3-day free trial. Manage or cancel it anytime in your App Store account settings.</p>
-      </div>
+  <section class="section" aria-labelledby="faq-title">
+    <h2 id="faq-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6"/><path d="M12 17.2h.01"/></svg>Frequently asked</h2>
+    <div class="card">
+
+      <details>
+        <summary>Do I need an Epic Games account to use Tracknite?</summary>
+        <div class="answer">
+          <p>No. Just search for a public player nickname and you're in. Connecting your Epic account is optional — it only adds your own tournament results ("My Events"), your locker ("My Locker"), an always up-to-date season level and your live placement in a tournament Live Activity. You can disconnect it anytime in <b>Settings → Epic account</b>.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Why do I see a welcome screen and only one preview of my stats?</summary>
+        <div class="answer">
+          <p>New users get a short welcome. Type your Fortnite name and Tracknite shows a one-time preview of your stats — the subscription screen keeps showing that snapshot, and it isn't added to your history. You can tap <b>Not now</b> on any step and enter your name later in <b>Settings → Account</b>.</p>
+          <p>The welcome appears only once for your Apple account: a small "seen" marker is kept on your device, in your iCloud Keychain and in iCloud, so it doesn't repeat after reinstalling. Full stats come with Tracknite Premium.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Why can't I see some player's stats?</summary>
+        <div class="answer">
+          <p>Stats are shown only for public profiles. If a profile is set to private in Fortnite, its stats stay private — that's normal, not an error.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>How do I add Tracknite widgets?</summary>
+        <div class="answer">
+          <p>Touch and hold an empty area of your Home Screen or Lock Screen, tap <b>Edit</b> (or <b>+</b>), choose <b>Add Widget</b> and pick Tracknite. There are four widgets:</p>
+          <ul>
+            <li><b>Stats</b> — small, medium and large, plus the Lock Screen</li>
+            <li><b>Rank</b> — small and medium, plus three Lock Screen sizes</li>
+            <li><b>Shop</b> — the rotation countdown and your favorite skins</li>
+            <li><b>Tournament</b> — the next cup with a countdown, also on the Lock Screen</li>
+          </ul>
+          <p>Tap a widget to jump straight to the matching tab. Widgets show what the app downloaded on its last refresh and need an active subscription.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>What are Live Activities, and why did mine disappear?</summary>
+        <div class="answer">
+          <p>Live Activities put Tracknite on your Lock Screen and in the Dynamic Island:</p>
+          <ul>
+            <li>a <b>tournament</b> — the countdown, and your placement and points while you play (with your Epic account connected). A tournament you marked with the bell appears by itself 3 hours before it starts, or tap the live button on the tournament's page;</li>
+            <li>your <b>game session</b> — start it in the Matches tab;</li>
+            <li>the <b>shop rotation</b> countdown — tap the timer in the Shop.</li>
+          </ul>
+          <p>Tracknite shows one at a time, and you choose which kinds you want in <b>Settings → Live</b>. Placement and points refresh every 2 minutes while the app is open, and on the Lock Screen when you tap <b>Refresh</b>.</p>
+          <p>iOS keeps a Live Activity for about 8 hours at most, so the live button appears only when the event fits in that window. After a tournament ends, its final result stays for up to 30 minutes. Everything runs on your device — there's no push server.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Which notifications can Tracknite send?</summary>
+        <div class="answer">
+          <ul>
+            <li><b>Favorite skins</b> — when a skin you starred is back in the shop;</li>
+            <li><b>Tournament reminders</b> — the evening before and shortly before a cup you marked with the bell;</li>
+            <li><b>New shop rotation</b>, <b>rank-ups and records</b>, and <b>new season</b> — off by default, switch them on if you like. Each arrives at most once per rotation, rank-up, daily record or season.</li>
+          </ul>
+          <p>Need a moment? Press and hold a notification: a tournament reminder offers <b>Remind me in 10 min</b>, a favorite skin offers <b>Remind me tonight</b>.</p>
+          <p>Everything is scheduled on your device from data the app already downloads — no push server and no marketing messages. Turn each kind on or off in <b>Settings → Notifications</b>.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Will Tracknite tell me when a tournament starts?</summary>
+        <div class="answer">
+          <p>Yes. Open a tournament in the Events tab and tap the bell — you get a notification the evening before and again shortly before the window opens. You can also switch on "All tournaments in my region" in Settings to cover every cup from the next seven days. Reminders are scheduled on your device; nothing goes through our servers, and you can turn them off in <b>Settings → Notifications</b>.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Does Tracknite update my stats when the app is closed?</summary>
+        <div class="answer">
+          <p>Yes — while your subscription is active, iOS wakes the app briefly in the background to save a stats snapshot, so your history and rank chart keep filling in even when you play with the app closed. You can switch this off in the iOS Settings app under <b>Tracknite → Background App Refresh</b>.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Where is my session history stored?</summary>
+        <div class="answer">
+          <p>On your device — and, if you leave iCloud sync on, in your own private iCloud, so it survives a reinstall and follows you to your other devices. It never reaches our servers. You can turn sync off in <b>Settings → Data</b>.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Why does a tournament show "Played" instead of my placement?</summary>
+        <div class="answer">
+          <p>For duo, trio and squad events, Epic only shares a result when the whole team is known — and it forgets the team once registration closes. Tracknite tries teams from your other tournaments automatically. If one is still missing, open that event in My Events and search your teammate's nickname in the leaderboard: Tracknite remembers the team and fills in your placement. Ranked Cups keep your real score in a separate division leaderboard, so if that table can't be loaded yet, the event shows "Played" and the result fills in on the next refresh. Once found, a result stays in your history for good.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>How is my locker value calculated?</summary>
+        <div class="answer">
+          <p>Amounts are estimates: Item Shop items use the typical price for their type and rarity, and V-Bucks are converted at the price of the smallest V-Bucks pack on the day you got the item (for items obtained before March 2024, on the day it first appeared in the shop). A Battle Pass price is split across the items from it, and passes in months with Fortnite Crew count as included in the subscription.</p>
+          <p>Items with no source info that were never in the shop are counted as coming from the Battle Pass of the season they were added in — or as a shop purchase if you got them after that season ended. Back bling, loading screen, spray and emoticon bought with an outfit are included in its price.</p>
+          <p>Passes you didn't buy count as free (FREE) — Epic tells us whether you bought them. OG Pass and LEGO Pass rewards are matched exactly for the current season; older ones by the date you got them. Items the shop has no standard price for are shown as "Price unknown" and are not counted in the total.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>What do the Subtle and Expressive animations change?</summary>
+        <div class="answer">
+          <p>You'll find them in <b>Settings → Theme → Animations</b>. Subtle keeps motion calm; Expressive adds springy transitions and stronger haptics. If Reduce Motion is on in iOS, it always takes priority.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>What does Tracknite Premium include?</summary>
+        <div class="answer">
+          <p>Everything in the app: full stats with trends and session history, player comparison, the activity heatmap and season breakdowns, the live item shop and cosmetics catalog, the season map with the drop planner, your Sprites collection, My Locker with its estimated value, the tournaments calendar and esports profile, widgets for the Home Screen and Lock Screen, Live Activities and notifications.</p>
+          <p>It's an auto-renewing subscription with a 3-day free trial. Manage or cancel it anytime in your App Store account settings.</p>
+        </div>
+      </details>
+
     </div>
+  </section>
 
+  <section class="section" aria-labelledby="legal-title">
+    <h2 id="legal-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3z"/></svg>Legal</h2>
     <div class="card links">
-      <h2>Legal</h2>
-      <p style="margin:0;color:var(--muted);font-size:15px">Read our <a href="privacy.html">Privacy Policy</a>.</p>
+      <p style="margin:0">Read our <a href="privacy.html">Privacy Policy</a>.</p>
     </div>
+  </section>
 
-    <footer>
-      Tracknite is an unofficial app, not affiliated with Epic Games, Inc.
-      Fortnite is a trademark of Epic Games, Inc. The app uses publicly available data only.<br>
-      © 2026 Tracknite. All rights reserved.
-    </footer>
-  </div>
+  <footer>
+    Tracknite is an unofficial app, not affiliated with Epic Games, Inc.<br>
+    Fortnite is a trademark of Epic Games, Inc. The app uses publicly available data only.<br>
+    © 2026 Tracknite. All rights reserved.
+  </footer>
+
+</div>
 </body>
 </html>
