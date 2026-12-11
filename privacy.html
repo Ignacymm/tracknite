@@ -79,10 +79,10 @@
     </div>
     <h1>Privacy Policy</h1>
     <!-- Datę ustawiamy w dniu wdrożenia (AppStore/app-store-connect-2.0.md §7). -->
-    <p class="updated">Last updated: November 29, 2026</p>
+    <p class="updated">Last updated: December 11, 2026</p>
 
     <div class="card">
-      <p class="lead"><strong>Tracknite does not track you and does not show ads.</strong> There is no Tracknite account to create, no analytics and no advertising SDKs. Signing in to your Epic Games account is entirely optional and is used only to show your own tournament results, Sprites, locker, current season level and live tournament placement. This page explains exactly what the app does and does not do with data.</p>
+      <p class="lead"><strong>Tracknite does not track you and does not show ads.</strong> There is no Tracknite account to create, no analytics and no advertising SDKs. Signing in to your Epic Games account is entirely optional and is used only to show your own tournament results, Top Kills, Sprites, locker, current season level and live tournament placement. This page explains exactly what the app does and does not do with data.</p>
 
       <h2>No Tracknite account</h2>
       <p>You never create a Tracknite account and you never give us a password. To see public stats, the item shop, the season map and the tournaments calendar, you simply type a username — no sign-in of any kind is required.</p>
@@ -100,7 +100,7 @@
         <li>If you open <strong>My Locker</strong> in the Shop tab, the app asks Epic, through our proxy, for the list of cosmetic items on your account and which Battle Passes and Fortnite Crew months you bought. Our proxy passes this answer straight to your device and does not store it. The locker, with its estimated value, is kept on your device; the list of Battle Pass rewards Epic reported is also saved to your iCloud key-value storage (see below), because Epic stops showing it once a season ends.</li>
         <li>When you refresh your Profile — also when iOS refreshes the app in the background — the app reads your <strong>current season level</strong> from the same Epic profile, through our proxy, so the level badge is up to date. This happens only for the account you connected, never for players you look up. Our proxy passes the answer straight to your device and does not store it; the app keeps only the level number on your device.</li>
         <li>For duo, trio and squad tournaments, Epic only returns a result when the <strong>whole team</strong> is named. To find yours, the app may send Epic the account identifiers of your teammates — taken from your earlier tournaments, or from a player you search for in an event leaderboard — together with your own. These requests are used only to look up your team's result.</li>
-        <li>You can disconnect anytime in <strong>Settings → Epic account</strong>. Disconnecting immediately deletes the stored handle and revokes the session token on our proxy and with Epic.</li>
+        <li>You can disconnect anytime in <strong>Settings → Epic account</strong>. Disconnecting immediately deletes the stored handle and revokes the session token on our proxy and with Epic, and stops Top Kills from collecting new matches (see "Top Kills" below).</li>
       </ul>
 
       <h2>Public data only</h2>
@@ -111,9 +111,9 @@
         <li><strong>Session history, trends and replay analysis results</strong> are stored locally on your device (SwiftData). This data is never sent to us or to any third party.</li>
         <li><strong>Your tournament archive</strong> — if you connected your Epic account: your placements, points, match counts, payouts and team rosters (teammates' nicknames and account identifiers) for tournaments you played. It is kept on your device so results don't disappear once Epic stops listing an event, and it is never sent to us.</li>
         <li><strong>App settings</strong> (theme, animations, language, favorite skin, default tab, notification and Live Activity choices) are stored locally on your device.</li>
-        <li><strong>Widgets</strong> show a small summary the app saves for them on your device — your stats, rank, today's shop and the next tournament — in storage shared only between Tracknite and its widgets. Nothing is sent anywhere to display them.</li>
+        <li><strong>Widgets</strong> show a small summary the app saves for them on your device — your stats, rank, today's shop, the next tournament and your top Top Kills players — in storage shared only between Tracknite and its widgets. Nothing is sent anywhere to display them.</li>
         <li><strong>Live Activities</strong> (a tournament, your game session or the shop rotation countdown on the Lock Screen and in the Dynamic Island) are created and updated on your device through iOS. We do not use a push service for them.</li>
-        <li><strong>Notifications</strong> — a tournament reminder before a cup you marked starts, a favorite skin returning to the shop and, if you switch them on, a new shop rotation, a rank-up or daily record, or a new season — are scheduled <strong>locally</strong> on your device by iOS, from data the app already downloads. "Remind me later" simply schedules another local notification. We do not use a push service, we have no device token, and we never send you marketing messages. Which tournaments you set a reminder for stays on your device (and in your own iCloud, if sync is on). You can switch each kind off in <strong>Settings → Notifications</strong>, or revoke the permission entirely in the iOS Settings app.</li>
+        <li><strong>Notifications</strong> — a tournament reminder before a cup you marked starts, a favorite skin returning to the shop and, if you switch them on, a new shop rotation, a rank-up or daily record, or a new season — are scheduled <strong>locally</strong> on your device by iOS, from data the app already downloads. "Remind me later" simply schedules another local notification. We do not use a push service, we have no device token, and we never send you marketing messages. Which tournaments you set a reminder for stays on your device (and in your own iCloud, if sync is on). If you switch on <strong>Top Kills</strong> notifications (a Power Ranked player you eliminated), the app also asks our proxy for your Top Kills list when iOS refreshes it in the background. You can switch each kind off in <strong>Settings → Notifications</strong>, or revoke the permission entirely in the iOS Settings app.</li>
         <li><strong>Your saved map plans</strong> (drop routes, markers and zones) are stored on your device. When you share a plan, the image is created on your device and handed to the standard iOS share sheet — it goes only where you send it, and never to us.</li>
       </ul>
 
@@ -132,12 +132,22 @@
       <h2>Tournament match details</h2>
       <p>When you open a tournament match in the app, it asks our proxy server for a summary of that match's server replay. The request contains only the public match identifier from the tournament leaderboard — not your nickname, your Epic account or any other identifier of you. Our proxy gets the replay summary from a third-party Fortnite replay service and keeps it, so the same match does not have to be processed twice; the summary contains only public tournament gameplay data of the players in that match (their in-game names, Epic account IDs and match statistics). We do not record which user asked for which match. The match details are then stored on your device, as described above.</p>
 
+      <h2>Top Kills (tournament eliminations)</h2>
+      <p>Top Kills shows the players you eliminated in tournaments and the players who eliminated you. It is available only if you connected your Epic account. To build it, Tracknite keeps an archive on <strong>our server</strong> (a database run by our hosting provider, Cloudflare). This is the only feature for which we store data about you:</p>
+      <ul>
+        <li>When you open the Events tab with your Epic account connected, the app asks our proxy for your Top Kills list, and your Epic account is added to the archive. From then on, our proxy regularly looks up the tournaments you played, using Epic's public tournament services with the session described above and the third-party replay service described in "Tournament match details".</li>
+        <li>We store your <strong>Epic account identifier and in-game name</strong>, the tournament matches you played (event, match identifier, time, placement and your team's account identifiers) and the <strong>eliminations</strong> in those matches: who knocked or eliminated whom, when, with what type of weapon and from what distance. For the other players in these eliminations we store their public Epic account identifier, in-game name and public Power Ranking. To make these requests, our proxy also keeps a short-lived Epic session token (valid for up to two hours).</li>
+        <li>All of this is public tournament gameplay data. It is used only to show your Top Kills list, head-to-head, widget, notification and the line on the tournament Live Activity. It is never used for advertising, never sold and never shared.</li>
+        <li>Disconnecting your Epic account stops collecting new matches, at the latest when the short-lived session token expires. Matches already collected are kept, so your list is still there if you reconnect.</li>
+        <li>The archive is kept until you ask us to delete it. To delete your Top Kills data — or, if you appear in someone else's Top Kills, the records about you — email us at the address below with your Epic in-game name, and we will delete it promptly.</li>
+      </ul>
+
       <h2>Subscriptions &amp; payments</h2>
       <p>Tracknite Premium is an auto-renewing subscription sold through Apple's App Store. All payment processing is handled by Apple — the app never sees or stores your payment details. Purchase and subscription status is provided to the app by Apple's StoreKit. You can manage or cancel your subscription anytime in your App Store account settings.</p>
 
       <h2>Data we do NOT collect</h2>
       <ul>
-        <li>No personal information (name, email, address) — unless you choose to email our support.</li>
+        <li>No personal information such as your real name, email or address — unless you choose to email our support. (Top Kills stores only your Epic account identifier and in-game name, as described above.)</li>
         <li>No tracking across apps or websites, and no advertising identifiers.</li>
         <li>No analytics or usage tracking.</li>
         <li>No location data.</li>
